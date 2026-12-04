@@ -1,0 +1,9 @@
+#menu ul a.active {
+    color: #f56a6a;
+}
+
+#main #footer {
+    border-top: solid 2px rgba(210, 215, 217, 0.75);
+    margin-top: 2em;
+    padding: 2em 0 1em 0;
+}

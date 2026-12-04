@@ -14,7 +14,7 @@
 - Commit 1: .gitignore kiegészítése (.env, temp), a Portable-Laravel-12.25-with Auth bemásolása, rá a 07-08-Authentication megoldás fájljai a Megoldasok mappából
 - Commit 2: Helyi MySQL adatbázis beállítása, .env.example frissítése, migrációk és UserSeeder futtatása
 - Commit 3: Admin middleware a role mező alapján (1: admin, 2: regisztrált), regisztrálása a bootstrap/app.php fájlban, üres routes/data.php bekötése a web.php fájlba Dev2 számára
-- Commit 4: Ingyenes reszponzív téma, közös Blade komponens layout a Dynamic layout design (Layouts Using Components) szerint, menü váz minden menüponttal és szerepkör szerinti láthatósággal, lábléc a készítők nevével és Neptun kódjával
+- Commit 4: Ingyenes reszponzív téma, közös Blade komponens layout a Dynamic layout design (Layouts Using Components) szerint, menü váz minden menüponttal és szerepkör szerinti láthatósággal, lábléc a készítők nevével és Neptun kódjával, a Főoldal képeinek feltöltése
 - Dev2 felvétele közreműködőnek (Settings, Collaborators)
 - Dev2 klónozza a repót és létrehozza a dev2 branchet a master branchből
 
@@ -30,7 +30,7 @@
 - Minden útvonal a routes/data.php fájlba kerül, saját modellekkel, kontrollerekkel és nézetekkel
 - Commit 1: Adatbázis kiválasztása a megadott forrásokból, migrációk a 3 táblához (minta: 04c Migration és Seeder)
 - Commit 2: Eloquent modellek és seederek a 3 táblához, DatabaseSeeder bővítése
-- Commit 3: Főoldal látványos bemutató tartalommal, képek és szövegek az internetről
+- Commit 3: Főoldal látványos bemutató tartalommal, a public/images mappa képeivel és az internetről gyűjtött szövegekkel
 - Commit 4: Adatbázis menü, adatok megjelenítése mind a 3 táblából
 - Commit 5: Diagram menü Chart.js használatával, adatok az adatbázisból
 - Commit 6: CRUD menü egy táblához, listázás és létrehozás (minta: 05-06 CRUD alkalmazás)

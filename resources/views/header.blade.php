@@ -1,22 +1,8 @@
-
-<div>
-  @if (Auth::check())
-    <a href="/dashboard">Dashboard</a>
-  @endif
-  <a href="/introduction">Introduction</a>
-  @if (Auth::check())
-    <a href="/user">User</a>
-    @if (Auth::User()->role==1)
-      <a href='/admin'>Admin</a>
-    @endif
-    <form method="post" action="/logout" style="display:inline;">
-      @csrf                
-      <input type="submit" value="Logout">
-    </form>    
-  @endif
-
-
-
-
-
-</div>
+<header id="header">
+    <a href="/" class="logo"><strong>Forma-1</strong> Archívum</a>
+    @auth
+        <ul class="icons">
+            <li>Bejelentkezve: <strong>{{ Auth::user()->name }}</strong>@if (Auth::user()->role == 1) (admin)@endif</li>
+        </ul>
+    @endauth
+</header>
