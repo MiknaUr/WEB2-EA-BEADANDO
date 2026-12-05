@@ -21,6 +21,7 @@ Route::get('introduction', function () { return view('introduction'); });
 
 Route::get('kapcsolat', [MessageController::class, 'create']);
 Route::post('kapcsolat', [MessageController::class, 'store']);
+Route::get('uzenetek', [MessageController::class, 'index'])->middleware('auth');
 
 require __DIR__.'/data.php';
 

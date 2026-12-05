@@ -18,3 +18,7 @@ form .error {
     border-left: solid 3px #f56a6a;
     padding-left: 1em;
 }
+
+.nowrap {
+    white-space: nowrap;
+}

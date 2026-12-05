@@ -9,6 +9,13 @@ use Illuminate\View\View;
 
 class MessageController extends Controller
 {
+    public function index(): View
+    {
+        $messages = Message::orderByDesc('created_at')->orderByDesc('id')->get();
+
+        return view('messages.index', ['messages' => $messages]);
+    }
+
     public function create(): View
     {
         return view('messages.create');
