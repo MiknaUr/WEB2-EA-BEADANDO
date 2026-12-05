@@ -12,6 +12,8 @@ Route::get('/adatbazis', [AdatbazisController::class, 'index']);
 Route::get('/diagram', [DiagramController::class, 'index']);
 Route::resource('crud', PilotaController::class)->parameters(['crud' => 'pilota'])->except(['show'])->middleware('admin');
 
+Route::view('/react', 'react');
+
 Route::get('/api/pilotak', [PilotaApiController::class, 'index']);
 Route::get('/api/pilotak/{pilota}', [PilotaApiController::class, 'show']);
 Route::middleware('auth')->group(function () {
