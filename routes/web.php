@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Middleware\Auth2;
+use App\Http\Controllers\MessageController;
 
 Route::get('/', function () {return Inertia::render('welcome');})->name('home');
 
@@ -17,6 +18,9 @@ require __DIR__.'/auth.php';
 
 Route::get('exercise1', function () { return view('view1'); });
 Route::get('introduction', function () { return view('introduction'); });
+
+Route::get('kapcsolat', [MessageController::class, 'create']);
+Route::post('kapcsolat', [MessageController::class, 'store']);
 
 require __DIR__.'/data.php';
 
