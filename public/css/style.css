@@ -2,6 +2,10 @@
     color: #f56a6a;
 }
 
+#main {
+    min-width: 0;
+}
+
 #main #footer {
     border-top: solid 2px rgba(210, 215, 217, 0.75);
     margin-top: 2em;
