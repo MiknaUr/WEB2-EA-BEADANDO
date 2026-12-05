@@ -18,5 +18,7 @@ return [
         'name' => 'a név',
         'email' => 'az e-mail cím',
         'password' => 'a jelszó',
+        'subject' => 'a tárgy',
+        'message' => 'az üzenet',
     ],
 ];

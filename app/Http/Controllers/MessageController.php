@@ -16,7 +16,14 @@ class MessageController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        Message::create($request->only(['name', 'email', 'subject', 'message']));
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'subject' => 'required|string|max:255',
+            'message' => 'required|string|min:10|max:5000',
+        ]);
+
+        Message::create($validated);
 
         return redirect('/kapcsolat')->with('status', 'Köszönjük, üzenetét sikeresen elküldtük.');
     }
