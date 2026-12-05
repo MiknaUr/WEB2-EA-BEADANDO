@@ -22,5 +22,8 @@ class DatabaseSeeder extends Seeder
         ]);
         */
         $this->call(UserSeeder::class); 
+        $this->call(PilotaSeeder::class);
+        $this->call(GpSeeder::class);
+        $this->call(EredmenySeeder::class);
     }
 }
