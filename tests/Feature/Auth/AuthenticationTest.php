@@ -17,7 +17,7 @@ test('users can authenticate using the login screen', function () {
     ]);
 
     $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect('/');
 });
 
 test('users can not authenticate with invalid password', function () {
@@ -48,7 +48,7 @@ test('users are rate limited', function () {
             'email' => $user->email,
             'password' => 'wrong-password',
         ])->assertStatus(302)->assertSessionHasErrors([
-            'email' => 'These credentials do not match our records.',
+            'email' => 'A megadott e-mail cím vagy jelszó helytelen.',
         ]);
     }
 
@@ -61,5 +61,5 @@ test('users are rate limited', function () {
 
     $errors = session('errors');
 
-    $this->assertStringContainsString('Too many login attempts', $errors->first('email'));
+    $this->assertStringContainsString('Túl sok bejelentkezési kísérlet', $errors->first('email'));
 });

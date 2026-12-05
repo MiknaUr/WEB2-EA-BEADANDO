@@ -7,3 +7,14 @@
     margin-top: 2em;
     padding: 2em 0 1em 0;
 }
+
+form .error {
+    color: #f56a6a;
+    font-size: 0.9em;
+    margin: 0.5em 0 0 0;
+}
+
+.status {
+    border-left: solid 3px #f56a6a;
+    padding-left: 1em;
+}
