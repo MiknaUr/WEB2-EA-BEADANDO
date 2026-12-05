@@ -12,6 +12,8 @@ class Pilota extends Model
 
     public $timestamps = false;
 
+    protected $fillable = ['nev', 'nem', 'szuldat', 'nemzet'];
+
     public function eredmenyek()
     {
         return $this->hasMany(Eredmeny::class, 'pilotaaz', 'az');
