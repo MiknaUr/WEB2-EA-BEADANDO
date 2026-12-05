@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Middleware\Auth2;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\RaceCalculatorController;
 
 Route::get('/', function () {return Inertia::render('welcome');})->name('home');
 
@@ -22,6 +23,9 @@ Route::get('introduction', function () { return view('introduction'); });
 Route::get('kapcsolat', [MessageController::class, 'create']);
 Route::post('kapcsolat', [MessageController::class, 'store']);
 Route::get('uzenetek', [MessageController::class, 'index'])->middleware('auth');
+
+Route::get('teszt', [RaceCalculatorController::class, 'showForm']);
+Route::post('teszt', [RaceCalculatorController::class, 'calculate']);
 
 require __DIR__.'/data.php';
 
