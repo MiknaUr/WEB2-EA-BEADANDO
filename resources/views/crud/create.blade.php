@@ -1,4 +1,4 @@
-<x-mainpage title="Új pilóta">
+<x-mainpage title="Új pilóta | Forma-1 Archívum">
     <section>
         <header class="main">
             <h1>Új pilóta</h1>

@@ -1,4 +1,4 @@
-<x-mainpage title="React">
+<x-mainpage title="React | Forma-1 Archívum">
     <section>
         <header class="main">
             <h1>React</h1>

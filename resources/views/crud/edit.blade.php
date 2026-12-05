@@ -1,4 +1,4 @@
-<x-mainpage title="Pilóta módosítása">
+<x-mainpage title="Pilóta módosítása | Forma-1 Archívum">
     <section>
         <header class="main">
             <h1>Pilóta módosítása</h1>

@@ -1,4 +1,4 @@
-<x-mainpage title="Adatbázis">
+<x-mainpage title="Adatbázis | Forma-1 Archívum">
     <section>
         <header class="main">
             <h1>Adatbázis</h1>

@@ -1,4 +1,4 @@
-<x-mainpage title="CRUD">
+<x-mainpage title="CRUD | Forma-1 Archívum">
     <section>
         <header class="main">
             <h1>CRUD</h1>

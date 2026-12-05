@@ -1,4 +1,4 @@
-<x-mainpage title="Diagram">
+<x-mainpage title="Diagram | Forma-1 Archívum">
     <section>
         <header class="main">
             <h1>Diagram</h1>
