@@ -52,4 +52,32 @@ class PilotaController extends Controller
             return redirect()->back()->withInput()->with('hiba', 'A pilóta mentése nem sikerült.');
         }
     }
+
+    public function edit(Pilota $pilota)
+    {
+        return view('crud.edit', compact('pilota'));
+    }
+
+    public function update(Request $request, Pilota $pilota)
+    {
+        $adatok = $request->validate($this->szabalyok, $this->uzenetek);
+        try {
+            $pilota->update($adatok);
+
+            return redirect()->route('crud.index')->with('siker', 'A pilóta adatainak módosítása sikerült.');
+        } catch (\Exception $e) {
+            return redirect()->back()->withInput()->with('hiba', 'A módosítás nem sikerült.');
+        }
+    }
+
+    public function destroy(Pilota $pilota)
+    {
+        try {
+            $pilota->delete();
+
+            return redirect()->route('crud.index')->with('siker', 'A pilóta törlése sikerült.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('hiba', 'A pilóta törlése nem sikerült.');
+        }
+    }
 }

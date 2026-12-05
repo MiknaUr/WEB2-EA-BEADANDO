@@ -3,7 +3,7 @@
         <header class="main">
             <h1>CRUD</h1>
         </header>
-        <p>Itt a pilóták adatait kezelheti. Új pilótát vehet fel, és a listában kereshet név szerint. A változások azonnal megjelennek az Adatbázis és a Diagram menüben is.</p>
+        <p>Itt a pilóták adatait kezelheti. Új pilótát vehet fel, a meglévőket módosíthatja vagy törölheti, és a listában kereshet név szerint. Egy pilóta törlésekor a hozzá tartozó eredmények is törlődnek. A változások azonnal megjelennek az Adatbázis és a Diagram menüben is.</p>
         @if (session('siker'))
             <div class="box"><p>{{ session('siker') }}</p></div>
         @endif
@@ -32,6 +32,7 @@
                         <th>Nem</th>
                         <th>Születési dátum</th>
                         <th>Nemzetiség</th>
+                        <th>Műveletek</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,9 +43,21 @@
                             <td>{{ $pilota->nem === 'N' ? 'nő' : 'férfi' }}</td>
                             <td>{{ $pilota->szuldat ? str_replace('-', '.', $pilota->szuldat) : 'ismeretlen' }}</td>
                             <td>{{ $pilota->nemzet }}</td>
+                            <td>
+                                <ul class="actions small" style="margin: 0;">
+                                    <li><a href="{{ route('crud.edit', $pilota) }}" class="button small">Módosítás</a></li>
+                                    <li>
+                                        <form method="post" action="{{ route('crud.destroy', $pilota) }}" style="margin: 0;" onsubmit="return confirm('Biztosan törli ezt a pilótát? Az eredményei is törlődnek.')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <input type="submit" value="Törlés" class="small" />
+                                        </form>
+                                    </li>
+                                </ul>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5">Nincs a keresésnek megfelelő pilóta.</td></tr>
+                        <tr><td colspan="6">Nincs a keresésnek megfelelő pilóta.</td></tr>
                     @endforelse
                 </tbody>
             </table>
